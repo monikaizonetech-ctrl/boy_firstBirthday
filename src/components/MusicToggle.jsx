@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Music } from 'lucide-react';
 import { babyMusic } from '../utils/audioPlayer';
 
 export default function MusicToggle() {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(babyMusic.isPlaying);
+
+  useEffect(() => {
+    setIsPlaying(babyMusic.isPlaying);
+    return babyMusic.subscribe(setIsPlaying);
+  }, []);
 
   const handleToggle = () => {
-    const active = babyMusic.toggle();
-    setIsPlaying(active);
+    babyMusic.toggle();
   };
 
   return (

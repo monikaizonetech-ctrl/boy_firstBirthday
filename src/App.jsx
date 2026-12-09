@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import MusicToggle from './components/MusicToggle';
 import OpeningPage from './components/OpeningPage';
@@ -15,10 +15,42 @@ export default function App() {
   const detailsRef = useRef(null);
   const topRef = useRef(null);
 
+  useEffect(() => {
+    if (isLoading) return;
+
+    // Attempt automatic playback on load
+    if (!babyMusic.userMuted) {
+      babyMusic.start();
+    }
+
+    // Fallback: if browser autoplay policy suspended AudioContext, resume on first interaction
+    const resumeOnGesture = () => {
+      if (!babyMusic.userMuted) {
+        if (!babyMusic.isPlaying) {
+          babyMusic.start();
+        } else {
+          babyMusic.init();
+        }
+      }
+      window.removeEventListener('pointerdown', resumeOnGesture);
+      window.removeEventListener('keydown', resumeOnGesture);
+    };
+
+    window.addEventListener('pointerdown', resumeOnGesture, { once: true });
+    window.addEventListener('keydown', resumeOnGesture, { once: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', resumeOnGesture);
+      window.removeEventListener('keydown', resumeOnGesture);
+    };
+  }, [isLoading]);
+
   const handleOpenInvitation = () => {
     setIsOpened(true);
-    // Start sweet baby music box lullaby automatically on user gesture
-    babyMusic.start();
+    // Keep playing if not manually muted by user
+    if (!babyMusic.userMuted) {
+      babyMusic.start();
+    }
 
     // Trigger welcoming confetti burst
     confetti({

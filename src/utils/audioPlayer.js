@@ -5,6 +5,8 @@ class BabyMusicBox {
     this.isPlaying = false;
     this.noteTimer = null;
     this.melodyIndex = 0;
+    this.userMuted = false;
+    this.listeners = new Set();
     
     // Notes for Twinkle Twinkle / Nursery melody (frequency in Hz)
     // C4, D4, E4, F4, G4, A4, B4, C5
@@ -69,11 +71,22 @@ class BabyMusicBox {
     osc.stop(now + 1.7);
   }
 
+  subscribe(listener) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  notify() {
+    this.listeners.forEach((listener) => listener(this.isPlaying));
+  }
+
   start() {
+    this.userMuted = false;
     this.init();
     if (this.isPlaying) return;
     this.isPlaying = true;
     this.melodyIndex = 0;
+    this.notify();
     this.scheduleNext();
   }
 
@@ -101,10 +114,12 @@ class BabyMusicBox {
       clearTimeout(this.noteTimer);
       this.noteTimer = null;
     }
+    this.notify();
   }
 
   toggle() {
     if (this.isPlaying) {
+      this.userMuted = true;
       this.stop();
       return false;
     } else {

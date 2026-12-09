@@ -9,12 +9,12 @@ export default function LoadingScreen({ onLoaded }) {
       setProgress(prev => {
         if (prev >= 100) {
           clearInterval(timer);
-          setTimeout(onLoaded, 400);
+          setTimeout(onLoaded, 120);
           return 100;
         }
-        return prev + 15;
+        return Math.min(100, prev + 34);
       });
-    }, 120);
+    }, 35);
 
     return () => clearInterval(timer);
   }, [onLoaded]);

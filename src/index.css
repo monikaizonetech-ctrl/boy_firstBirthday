@@ -10,6 +10,10 @@
   --color-accent-sage: #86efac;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
   background-color: #f0f8ff;
