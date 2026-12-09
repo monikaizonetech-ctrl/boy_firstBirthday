@@ -49,7 +49,12 @@ export default function App() {
   }
 
   return (
-    <div ref={topRef} className="relative min-h-screen bg-[#f0f8ff] text-slate-800 selection:bg-baby-blue-200">
+    <div
+      ref={topRef}
+      className={`relative bg-[#f0f8ff] text-slate-800 selection:bg-baby-blue-200 ${
+        isOpened ? 'min-h-screen' : 'h-screen overflow-hidden'
+      }`}
+    >
       {/* Background Floating Subtle Decorations */}
       <AnimalDecorations />
 
@@ -59,17 +64,19 @@ export default function App() {
       {/* 1. Opening Full-Screen Invitation Hero Screen (Boss Baby Theme) */}
       <OpeningPage onOpen={handleOpenInvitation} />
 
-      {/* 2. Interactive Invitation Experience (Revealed or Scrolled into) */}
-      <div ref={detailsRef} className="relative z-20">
-        {/* 2. Birthday Details & Countdown Section */}
-        <BirthdayDetails />
+      {/* 2. Interactive Invitation Experience (Revealed only after clicking Open Your Invitation) */}
+      {isOpened && (
+        <div ref={detailsRef} className="relative z-20">
+          {/* 2. Birthday Details & Countdown Section */}
+          <BirthdayDetails />
 
-        {/* 3. Baby Milestone Photoshoot Gallery */}
-        <PhotoshootGallery />
+          {/* 3. Baby Milestone Photoshoot Gallery */}
+          <PhotoshootGallery />
 
-        {/* 4. Celebration Section */}
-        <CelebrationSection />
-      </div>
+          {/* 4. Celebration Section */}
+          <CelebrationSection />
+        </div>
+      )}
     </div>
   );
 }

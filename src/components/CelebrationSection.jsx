@@ -59,14 +59,14 @@ export default function CelebrationSection() {
       {/* Upper Section: Royal Little Prince Heading, Description & Family Illustration */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-3rem)] flex flex-col justify-start">
         {/* Left & Right Animated Festive Balloons */}
-        <div className="absolute top-36 sm:top-44 left-0 sm:-left-6 lg:-left-16 w-20 sm:w-32 lg:w-44 pointer-events-none animate-float z-0">
+        <div className="absolute top-[10px] sm:top-44 left-[45px] sm:-left-6 lg:-left-16 w-20 sm:w-32 lg:w-44 pointer-events-none animate-float z-0">
           <img
             src="/assets/festive_balloon.png"
             alt="Left Festive Balloons"
             className="w-full h-auto object-contain drop-shadow-lg"
           />
         </div>
-        <div className="absolute top-36 sm:top-44 right-0 sm:-right-6 lg:-right-16 w-20 sm:w-32 lg:w-44 pointer-events-none animate-float-slow z-0">
+        <div className="absolute top-[10px] sm:top-44 right-[45px] sm:-right-6 lg:-right-16 w-20 sm:w-32 lg:w-44 pointer-events-none animate-float-slow z-0">
           <img
             src="/assets/festive_balloon.png"
             alt="Right Festive Balloons"
@@ -74,13 +74,7 @@ export default function CelebrationSection() {
           />
         </div>
 
-        <div
-          className="relative z-10 flex flex-col items-center text-center pt-2 pb-[21rem] sm:p-[55px] sm:mb-[31px] sm:-mt-12"
-          style={{
-            marginTop: "177px",
-            paddingBottom: "0px",
-          }}
-        >
+        <div className="relative z-10 flex flex-col items-center text-center pt-2 pb-0 mt-[177px] sm:p-[55px] sm:mb-[31px] sm:-mt-12">
           <ScrollReveal delay={60}>
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/85 border border-amber-300 text-[#0f2b5b] text-[11px] sm:text-xs font-semibold uppercase tracking-widest shadow-sm mb-3">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
@@ -124,7 +118,7 @@ export default function CelebrationSection() {
       </div>
 
       {/* Animated Cheerful Toy Train Track (continuous one-way loop at constant speed, blended bottom) */}
-      <div className="relative z-10 w-full py-2 sm:py-4 overflow-hidden pointer-events-none">
+      <div className="relative top-[31px] sm:top-0 z-10 w-full py-2 sm:py-4 overflow-hidden pointer-events-none">
         <div className="w-64 sm:w-80 lg:w-96 animate-train-loop">
           <img
             src="/assets/Cheerful_toy.png"
@@ -141,9 +135,9 @@ export default function CelebrationSection() {
       {/* Smooth Transition & Lower Section: Thank You + Right-Side Teddy + Centered Blended Video */}
       <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen flex flex-col items-center justify-center pt-20 sm:pt-24 pb-12">
         {/* Thank You Message Centered + Seesaw Horse on Left + Seesaw Teddy Bear on Right */}
-        <div className="relative w-full max-w-3xl mx-auto mb-4 sm:mb-5 flex flex-col items-center justify-center gap-4 -mt-[29px] sm:mt-0">
+        <div className="relative w-full max-w-3xl mx-auto mb-4 sm:mb-5 flex flex-col items-center justify-center gap-4 -mt-[31px] sm:mt-0">
           {/* Seesaw Rocking Horse on Left Side of Thank You Content */}
-          <div className="sm:absolute sm:-left-4 lg:-left-8 sm:top-1/2 sm:-translate-y-1/2 w-24 sm:w-32 lg:w-36 flex-shrink-0 pointer-events-none">
+          <div className="sm:absolute sm:-left-4 lg:-left-8 sm:top-1/2 sm:-translate-y-1/2 w-[93px] sm:w-32 lg:w-36 flex-shrink-0 pointer-events-none">
             <img
               src="/assets/rocking_horse.png"
               alt="Rocking Horse"
@@ -151,7 +145,7 @@ export default function CelebrationSection() {
             />
           </div>
 
-          <div className="text-center max-w-xl mx-auto">
+          <div className="text-center w-[270px] sm:w-auto max-w-xl mx-auto">
             <ScrollReveal delay={80}>
               <h3 className="font-playfair font-bold text-3xl sm:text-4xl lg:text-5xl text-[#0f2b5b] tracking-tight">
                 Thank You! 💙
@@ -168,7 +162,7 @@ export default function CelebrationSection() {
               </p>
             </ScrollReveal>
             <ScrollReveal delay={380}>
-              <p className="font-script text-2xl sm:text-3xl text-[#b45309] mt-2 drop-shadow-sm">
+              <p className="hidden sm:block font-script text-2xl sm:text-3xl text-[#b45309] mt-2 drop-shadow-sm">
                 With love and gratitude! ✨
               </p>
             </ScrollReveal>
